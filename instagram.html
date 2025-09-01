@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Instagram Güvenlik Uyarısı</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: Helvetica, Arial, sans-serif;
+            background: #fafafa;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        h1, h2 {
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(to right, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .message {
+            font-size: 14px;
+            color: #999;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .warning {
+            color: red;
+            font-weight: bold;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bölüm 1: Sahte Mail -->
+    <div class="container" id="mail-screen">
+        <h1>Instagram Güvenlik Bildirimi</h1>
+        <p>Hesabınıza farklı bir cihazdan giriş yapıldı.</p>
+        <p>Lütfen hemen şifrenizi değiştirin:</p>
+        <button onclick="showLogin()">Şifremi Değiştir</button>
+    </div>
+
+    <!-- Bölüm 2: Sahte Giriş Ekranı -->
+    <div class="container hidden" id="login-screen">
+        <div class="logo">Instagram</div>
+        <input type="text" placeholder="Telefon numarası, kullanıcı adı veya e-posta">
+        <input type="password" placeholder="Mevcut şifre">
+        <input type="password" placeholder="Yeni şifre">
+        <input type="password" placeholder="Yeni şifre (tekrar)">
+        <button onclick="showWarning()">Giriş Yap</button>
+        <div class="message">Şifrenizi unutmayın!</div>
+    </div>
+
+    <!-- Bölüm 3: Bilgilendirme Mesajı -->
+    <div class="container hidden" id="warning-screen">
+        <h2 class="warning">⚠️ Dikkat!</h2>
+        <p>Sevgili Instagram kullanıcısı, lütfen dikkat!</p>
+        <p>Bu site gerçek bir Instagram sayfası DEĞİLDİR.</p>
+        <p>Bu bir bilgilendirme simülasyonudur.</p>
+        <p>Eğer gerçek bir hacker olsaydı, hesabınız şu an çalınmış olabilirdi.</p>
+        <p><strong>Lütfen resmi siteler dışında hiçbir bağlantıya tıklamayınız!</strong></p>
+        <p>Bu site sadece eğitim ve bilinçlendirme amacıyla hazırlanmıştır.</p>
+        <p>İyi günler dileriz.</p>
+    </div>
+
+    <script>
+        function showLogin() {
+            document.getElementById('mail-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        function showWarning() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('warning-screen').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
